@@ -1,0 +1,12 @@
+<script>
+    function donav() {
+        goto = "/admin/Booking.Booking#filterAttribute=Status&filterValue=confirmada";
+        parent.history.pushState("", "", goto);
+        parent.history.go(-1);
+        parent.history.go(1);
+        parent.history.pushState("", "", goto);
+        parent.history.go(-1);
+        parent.history.go(1);
+    }
+</script>
+<a onclick="donav();">Prueba de filtro</a><br>

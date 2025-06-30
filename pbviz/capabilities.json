@@ -1,0 +1,36 @@
+{
+  "dataRoles": [
+    {
+      "name": "rows",
+      "kind": "Grouping",
+      "displayName": "Filas"
+    },
+    {
+      "name": "columns",
+      "kind": "Grouping",
+      "displayName": "Columnas"
+    },
+    {
+      "name": "values",
+      "kind": "Measure",
+      "displayName": "Valores"
+    }
+  ],
+  "dataViewMappings": [
+    {
+      "matrix": {
+        "rows": {
+          "for": { "in": "rows" }
+        },
+        "columns": {
+          "for": { "in": "columns" }
+        },
+        "values": {
+          "select": [{ "for": { "in": "values" } }]
+        }
+      }
+    }
+  ],
+  "objects": {},
+  "privileges": []
+}
