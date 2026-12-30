@@ -6,6 +6,7 @@ from gql import gql, Client
 from gql.transport.aiohttp import AIOHTTPTransport
 from docxtpl import DocxTemplate
 import jinja2
+import os
 import datetime
 
 
@@ -48,7 +49,7 @@ transport = AIOHTTPTransport(url="https://experis.flows.ninja/graphql")
 client = Client(transport=transport, fetch_schema_from_transport=True)
 
 # Get auth token
-result = client.execute(gql('mutation { login(username:"modelsadmin", password:"Ciber$2022") }'))
+result = client.execute(gql('mutation { login(username:"' + os.environ['GQLUSER'] + '", password:"' + os.environ['GQLPASS'] + '") }'))
 token = result['login']
 
 # ######################################################
